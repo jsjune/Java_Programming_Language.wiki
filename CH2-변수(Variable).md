@@ -325,7 +325,15 @@ public class Test6Scanner {
 ### 1. 논리형 - boolean
 - boolean형 변수에는 true와 false 중 하나를 저장할 수 있으며 **기본값(default)은 false**이다.
 - boolean형 변수는 대답(yes/no), 스위치(on/off) 등의 논리구현에 주로 사용된다.
+- boolean형은 true와 false, 두 가지의 값만을 표현하면 되므로 1bit만으로도 충분하지만,<br>자바에서는 데이터를 다루는 최소단위가 byte이기 때문에, boolean의 크기가 1 byte이다.
+<br>
+
 ### 2. 문자형 - char
+- char타입의 변수는 단 하나의 문자만을 저장할 수 있다.
+- `char ch = 'A';` // 문자 'A'를 char타입의 변수 ch에 저장.
+- 변수에 '문자'가 저장되는 것 같지만, 사실은 문자가 아닌 '문자의 유니코드(정수)'가 저장된다.
+- 문자 'A'의 유니코드는 65이므로, 변수 ch에는 65가 저장된다.
+
 ### 3. 정수형 - byte, short, int, long
 ### 4. 실수형 - float, double
 
