@@ -323,6 +323,8 @@ public class Test6Scanner {
 <br><br>
 # 4. 기본형(primitive type)
 ### 1. 논리형 - boolean
+- boolean형 변수에는 true와 false 중 하나를 저장할 수 있으며 **기본값(default)은 false**이다.
+- boolean형 변수는 대답(yes/no), 스위치(on/off) 등의 논리구현에 주로 사용된다.
 ### 2. 문자형 - char
 ### 3. 정수형 - byte, short, int, long
 ### 4. 실수형 - float, double
