@@ -41,10 +41,10 @@
 		j = 0;
 
 		j = ++i;
-		System.out.println("j=i++; 실행 후, i=" + i + ", j=" + j);
+		System.out.println("j=++i; 실행 후, i=" + i + ", j=" + j);
 
 > j=i++; 실행 후, i=6, j=5
-> j=i++; 실행 후, i=6, j=6
+> j=++i; 실행 후, i=6, j=6
 ```
 <br>
 
