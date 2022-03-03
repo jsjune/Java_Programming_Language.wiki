@@ -10,7 +10,7 @@
 
 ### 1.2 예외 클래스의 계층 구조
 
-<img src="https://media.vlpt.us/images/kdhyo/post/4af79504-4bf3-49b1-8379-28f5cdbbed3e/2019-03-02-java-checked-unchecked-exceptions-1.png" width="60%" height="60%">
+<img src="https://media.vlpt.us/images/kdhyo/post/4af79504-4bf3-49b1-8379-28f5cdbbed3e/2019-03-02-java-checked-unchecked-exceptions-1.png" width="80%" height="80%">
 
 <br>
 
@@ -180,3 +180,255 @@ public class Test4_exception {
    - Exception e = new Exception("고의로 발생시켰음");
 - 키워드 throw를 이용해서 예외를 발생시킨다.
    - throw e;
+```
+package CH8;
+
+public class Test5_exception {
+	public static void main(String[] args) {
+		try {
+			Exception e = new Exception("고의로 발생시켰음.");
+			throw e; // 예외를 발생시킴
+//			throw new Exception("고의로 발생시켰음."); // 위의 두 줄을 한 줄로 줄여 쓸 수 있다.
+		}catch(Exception e) {
+			System.out.println("에러 메시지 : " + e.getMessage());
+			e.printStackTrace();
+		}
+		System.out.println("프로그램이 정상 종료되었음");
+	}
+}
+
+> 에러 메시지 : 고의로 발생시켰음.
+> java.lang.Exception: 고의로 발생시켰음.
+	at CH8.Test5_exception.main(Test5_exception.java:6)
+> 프로그램이 정상 종료되었음
+```
+
+<br><br><br>
+
+### 1.7 메서드에 예외 선언하기
+```
+public class Test8 {
+	public static void main(String[] args) {
+		method();
+	}
+	
+	static void method() {
+		try {
+			throw new Exception();
+		}catch(Exception e) {
+			System.out.println("method메서드에서 예외가 처리되었습니다.");
+			e.printStackTrace();
+		}
+	}
+}
+
+> method메서드에서 예외가 처리되었습니다.
+> java.lang.Exception
+	at CH8.Test8.method(Test8.java:10)
+	at CH8.Test8.main(Test8.java:5)
+```
+```
+public class Test8 {
+	public static void main(String[] args) {
+		try {
+			method();
+		} catch (Exception e) {
+			System.out.println("main메서드에서 예외가 처리되었습니다.");
+			e.printStackTrace();
+		}
+	}
+
+	static void method() throws Exception {
+		throw new Exception();
+	}
+}
+
+> main메서드에서 예외가 처리되었습니다.
+> java.lang.Exception
+	at CH8.Test8.method(Test8.java:14)
+	at CH8.Test8.main(Test8.java:6)
+```
+```
+import java.io.File;
+
+public class Test6_exception {
+	public static void main(String[] args) {
+		// command Line에서 입력받은 값을 이름으로 갖는 파일을 생성한다.
+		File f = createFile("파일이름.txt");
+		System.out.println(f.getName() + " 파일이 성공적으로 생성되었습니다.");
+	} // main메서드의 끝
+
+	static File createFile(String fileName) {
+		try {
+			if (fileName == null || fileName.equals(""))
+				throw new Exception("파일이름이 유효하지 않습니다.");
+		} catch (Exception e) {
+			// fileName이 부적절한 경우, 파일 이름을 '제목없음.txt'로 한다.
+			fileName = "제목없음.txt";
+		} finally {
+			File f = new File(fileName); // File클래스의 객체를 만든다.
+			createNewFile(f); // 생성된 객체를 이용해서 파일을 생성한다.
+			return f;
+		}
+	} // createFile메서드의 끝
+
+	static void createNewFile(File f) {
+		try {
+			f.createNewFile(); // 파일을 생성한다.
+		} catch (Exception e) {
+		}
+	} // createNewFile메서드의 끝
+}
+
+> 파일이름.txt 파일이 성공적으로 생성되었습니다.
+```
+```
+import java.io.File;
+
+public class Test7_methodException {
+	public static void main(String[] args) {
+		try {
+			File f = createFile("가나다.txt");
+			System.out.println(f.getName() + "파일이 성공적으로 생성되었습니다.");
+		}catch(Exception e) {
+			System.out.println(e.getMessage() + " 다시 입력해 주시기 바랍니다.");
+		}
+	}
+	
+	static File createFile(String fileName) throws Exception{
+		if(fileName==null || fileName.equals(""))
+			throw new Exception("파일이름이 유효하지 않습니다.");
+		File f = new File(fileName); // File클래스의 객체를 만든다.
+		// File객체의 createNewFile메서드를 이용해서 실제 파일을 생성한다.
+		f.createNewFile();
+		return f; // 생성된 객체의 참조를 반환한다.
+	} // createFile메서드의 끝
+}
+
+> 가나다.txt파일이 성공적으로 생성되었습니다.
+```
+
+<br><br><br>
+
+### 1.8 finally 블럭
+- finally블럭은 예외의 발생여부에 상관없이 실행되어야할 코드를 포함시킬 목적으로 사용
+```
+public class Test9_finally {
+	public static void main(String[] args) {
+		// method()은 static메서드이므로 인스턴스 생성없이 직접 호출이 가능하다.
+		Test9_finally.method();
+		System.out.println("method()의 수행을 마치고 main메서드로 돌아왔습니다.");
+	}
+
+	static void method() {
+		try {
+			System.out.println("method()이 호출되었습니다.");
+			return; // 현재 실행 중인 메서드를 종료한다.
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			System.out.println("method()의 finally블럭이 실행되었습니다.");
+		}
+	}
+}
+
+> method()이 호출되었습니다.
+> method()의 finally블럭이 실행되었습니다.
+> method()의 수행을 마치고 main메서드로 돌아왔습니다.
+```
+
+<br><br><br>
+
+### 1.9 자동 자원 반환 -try-with-resources
+```
+public class Test10 {
+	public static void main(String[] args) {
+		// close()에서만 예외가 발생                
+		try(CloseableResource cr = new CloseableResource()){
+			cr.exceptionWork(false); // 예외가 발생하지 않는다.
+		}catch(WorkException e) {
+			e.printStackTrace();
+		}catch(CloseException e) {
+			e.printStackTrace();
+		}
+		System.out.println();
+
+		// exceptionWork()와 close()에서 예외가 발생 -> '억제된(suppressed)'
+		try(CloseableResource cr = new CloseableResource()){
+			cr.exceptionWork(true); // 예외가 발생한다.
+		}catch(WorkException e) {
+			e.printStackTrace();
+		}catch(CloseException e) {
+			e.printStackTrace();
+		}		
+	}
+}
+
+class CloseableResource implements AutoCloseable{
+	public void exceptionWork(boolean exception) throws WorkException{
+		System.out.println("exceptionWork("+exception+")가 호출됨");
+		
+		if(exception)
+			throw new WorkException("WorkException발생!!!");
+	}
+	
+	public void close() throws CloseException{
+		System.out.println("Close()가 호출됨");
+		throw new CloseException("CloseException발생!!!");
+	}
+}
+
+class WorkException extends Exception{
+	WorkException(String msg){
+		super(msg);
+	}
+}
+
+class CloseException extends Exception{
+	CloseException(String msg){
+		super(msg);
+	}
+}
+
+> exceptionWork(false)가 호출됨
+> Close()가 호출됨
+> CH8.CloseException: CloseException발생!!!
+	at CH8.CloseableResource.close(Test10.java:34)
+	at CH8.Test10.main(Test10.java:7)
+
+> exceptionWork(true)가 호출됨
+> Close()가 호출됨
+> CH8.WorkException: WorkException발생!!!
+	at CH8.CloseableResource.exceptionWork(Test10.java:29)
+	at CH8.Test10.main(Test10.java:15)
+	Suppressed: CH8.CloseException: CloseException발생!!!
+		at CH8.CloseableResource.close(Test10.java:34)
+		at CH8.Test10.main(Test10.java:16)
+```
+
+<br><br><br>
+
+### 1.10 예외 되던지기
+```
+public class Test11 {
+	public static void main(String[] args) {
+		try {
+			method();
+		}catch(Exception e) {
+			System.out.println("main메서드에서 예외가 처리되었습니다.");
+		}
+	}
+	
+	static void method() throws Exception{
+		try {
+			throw new Exception();
+		}catch(Exception e) {
+			System.out.println("method메서드에서 예외가 처리되었습니다.");
+			throw e; // 다시 예외를 발생시킨다.
+		}
+	}
+}
+
+> method메서드에서 예외가 처리되었습니다.
+> main메서드에서 예외가 처리되었습니다.
+```
